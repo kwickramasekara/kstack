@@ -30,7 +30,7 @@ KSTACK_MSG_END
 opencode run "$(cat "$dir/message.txt")" --agent kstack-adversary <model flags> --dir "<repo folder>" --title "<KEY> <plan|code> adversary" < /dev/null > "$out"; echo "exit=$? file=$out"
 ```
 
-- `<model flags>` is the config's `opencode:` line, for example `-m openai/gpt-6.1-sol --variant high`.
+- `<model flags>` is the config's `opencode:` line, for example `-m openai/gpt-6.3-astra --variant high`.
 - `<repo folder>` is the `Repo` from the prompt. Plan mode has none: use the output of `git rev-parse --show-toplevel`.
 - Put the message in the quoted heredoc, never straight into the command line. Inside double quotes, `$(…)` or backticks in a ticket title would run as commands.
 - Put the message argument first. `-f` takes every word after it as a file name, so put `-f <plan file>` last. After `< /dev/null` is fine too: redirections are not arguments.
